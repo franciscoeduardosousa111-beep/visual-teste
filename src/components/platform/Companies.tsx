@@ -1,0 +1,16 @@
+import { useState } from 'react';
+import { Plus, Building2 } from 'lucide-react';
+import { verticals, type VerticalKey } from '@/config/verticals';
+import type { Company, Plan } from '@/mocks/plataforma';
+import { Button } from '@/components/ui/custom/Button';
+import { Input } from '@/components/ui/custom/Input';
+import { Select } from '@/components/ui/custom/Select';
+import { Badge } from '@/components/ui/custom/Badge';
+import { Table } from '@/components/ui/custom/Table';
+import { Modal } from '@/components/ui/custom/Modal';
+export function Companies({ companies, plans, onAdd }: { companies: Company[]; plans: Plan[]; onAdd: (company: Company) => void }) {
+ const [draft, setDraft] = useState<Company | null>(null);
+ return <section><div className="section-heading"><div><h2>Empresas</h2><p>{companies.length} espaços na plataforma</p></div><Button variant="primary" onClick={() => setDraft({ id: Math.max(0, ...companies.map(company => company.id)) + 1, name: '', vertical: 'odontologia', plan: plans[0]?.name ?? 'Essencial', users: 1, status: 'Em avaliação', document: '', responsible: '', ai: 0 })}><Plus size={15} />Nova empresa</Button></div><Table headers={['Empresa', 'Vertical', 'Plano', 'Usuários', 'Situação']}>{companies.map(company => <tr key={company.id}><td><div className="client-name"><span className="avatar"><Building2 size={16} /></span><strong>{company.name}</strong></div></td><td>{verticals[company.vertical].name}</td><td>{company.plan}</td><td>{company.users}</td><td><Badge tone={company.status === 'Ativa' ? 'success' : company.status === 'Suspensa' ? 'danger' : 'warning'}>{company.status}</Badge></td></tr>)}</Table>
+ {draft && <Modal title="Nova empresa" onClose={() => setDraft(null)}><form onSubmit={event => { event.preventDefault(); onAdd({ ...draft, name: draft.name.trim(), responsible: draft.responsible.trim() }); setDraft(null); }}><div className="form-grid"><label className="full">Vertical<Select value={draft.vertical} onChange={event => setDraft({ ...draft, vertical: event.target.value as VerticalKey })}>{Object.entries(verticals).map(([key, vertical]) => <option key={key} value={key}>{vertical.name}</option>)}</Select></label><label className="full">Nome<Input autoFocus required value={draft.name} onChange={event => setDraft({ ...draft, name: event.target.value })} /></label><label>Documento<Input required value={draft.document} onChange={event => setDraft({ ...draft, document: event.target.value })} /></label><label>Responsável<Input required value={draft.responsible} onChange={event => setDraft({ ...draft, responsible: event.target.value })} /></label><label className="full">Plano<Select value={draft.plan} onChange={event => setDraft({ ...draft, plan: event.target.value })}>{plans.map(plan => <option key={plan.name}>{plan.name}</option>)}</Select></label></div><div className="form-actions"><Button type="button" variant="ghost" onClick={() => setDraft(null)}>Cancelar</Button><Button type="submit" variant="primary" disabled={!draft.name.trim() || !draft.responsible.trim()}><Building2 size={15} />Abrir espaço</Button></div></form></Modal>}
+ </section>;
+}

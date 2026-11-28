@@ -1,0 +1,2 @@
+export function usageTone(used: number, limit: number): 'success' | 'warning' | 'danger' { const ratio = limit > 0 ? used / limit : used > 0 ? 1 : 0; return ratio > .95 ? 'danger' : ratio > .8 ? 'warning' : 'success'; }
+export function canAccessPlatform(role: string) { return role === 'superadmin'; }

@@ -1,0 +1,14 @@
+import { useState } from 'react';
+import { MessageSquare, Save, Check, ChevronLeft } from 'lucide-react';
+import { initialTemplates } from '@/mocks/ajustes';
+import { useVertical } from '@/hooks/useVertical';
+import { Button } from '@/components/ui/custom/Button';
+import { Tabs } from '@/components/ui/custom/Tabs';
+import { Toggle } from '@/components/ui/custom/Toggle';
+import { Badge } from '@/components/ui/custom/Badge';
+import { messagePreview } from './model';
+export function CommunicationSettings() {
+ const { t } = useVertical(); const [templates, setTemplates] = useState(initialTemplates); const [tab, setTab] = useState('Confirmação'); const [interpret, setInterpret] = useState(true); const [saved, setSaved] = useState(false);
+ const text = templates[tab] ?? ''; const professional = `${t('profissional')} Helena Costa`;
+ return <section><div className="section-heading"><div><h2>Comunicação</h2><p>Modelos de mensagem</p></div><Badge tone="warning">Envio manual</Badge></div><div className="settings-notice"><MessageSquare size={17} /><span>O envio é MANUAL. Não há envio automático nem temporizadores.</span></div><div className="communication-layout"><div><Tabs items={Object.keys(templates)} value={tab} onChange={setTab} /><label className="settings-field">Mensagem<textarea className="input" rows={8} value={text} onChange={event => { setTemplates(current => ({ ...current, [tab]: event.target.value })); setSaved(false); }} /></label><div className="template-variables">{['nome', 'profissional', 'data', 'hora'].map(variable => <Button key={variable} variant="ghost" title={`Inserir variável ${variable}`} onClick={() => { setTemplates(current => ({ ...current, [tab]: `${text}{${variable}}` })); setSaved(false); }}><code>{`{${variable}}`}</code></Button>)}</div><div className="task-row"><span>Interpretar respostas SIM/NÃO do cliente e atualizar o agendamento</span><Toggle checked={interpret} onChange={value => { setInterpret(value); setSaved(false); }} label="Interpretar respostas SIM/NÃO do cliente e atualizar o agendamento" /></div><div className="settings-save"><span role="status">{saved && <><Check size={15} />Modelo salvo na demonstração</>}</span><Button variant="primary" onClick={() => setSaved(true)}><Save size={15} />Salvar modelo</Button></div></div><aside className="communication-preview"><span className="cell-muted">Prévia da mensagem</span><div className="phone-mockup"><div className="phone-status"><span>09:41</span><span>•••</span></div><header><ChevronLeft size={18} /><span className="avatar">NH</span><div><strong>Clínica Horizonte</strong><small>online</small></div></header><div className="phone-conversation"><span className="phone-date">Hoje</span><div className="phone-bubble"><p>{messagePreview(text, professional)}</p><small>09:41 <Check size={12} /></small></div></div><footer><span>Mensagem</span><MessageSquare size={17} /></footer></div></aside></div></section>;
+}

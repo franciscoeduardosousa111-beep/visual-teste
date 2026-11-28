@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+- Preserve imported Nexo Business feature modules and custom UI; this keeps the established prototype intact.
+- Append presentation styles under the final part 3c section; this avoids rewriting existing design rules.
+- Use the existing vertical context for demonstration vertical and profile selection; this keeps menu and labels live across pages without duplicating providers.
+- Keep settings and platform data in React state with explicit mocks and no real service calls; this is a visual prototype, not authenticated administration.
+- Reuse one EditableList for all settings list tabs; this keeps creation, editing, duplication and confirmation behavior consistent.
+- Use native details/summary for help accordions; this retains keyboard behavior without another dependency.
+- Keep TanStack file routes and unique leaf head metadata; this preserves typed navigation and per-page titles.
