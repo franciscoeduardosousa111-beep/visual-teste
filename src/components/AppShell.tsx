@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Link, useLocation } from '@tanstack/react-router';
-import { Activity, LayoutDashboard, Users, CalendarDays, TrendingUp, MessageSquare, Wallet, Bot, Plug, Settings, CircleHelp, PanelLeftClose, PanelLeftOpen, ChevronRight, ChevronDown, Bell, Menu, LogOut, Sparkles, ShieldCheck } from 'lucide-react';
+import { Activity, LayoutDashboard, Users, CalendarDays, TrendingUp, MessageSquare, Wallet, Bot, Plug, Settings, CircleHelp, PanelLeftClose, PanelLeftOpen, ChevronRight, ChevronDown, Bell, Menu, LogOut, Sparkles, ShieldCheck, Package } from 'lucide-react';
 import { useVertical, useProfile } from '@/hooks/useVertical';
 import { verticals, type VerticalKey, type Module } from '@/config/verticals';
 import { Button } from './ui/custom/Button';
@@ -14,6 +14,7 @@ const items = [
  { to: '/vendas', label: 'Vendas', icon: TrendingUp, module: 'vendas' },
  { to: '/mensagens', label: 'Mensagens', icon: MessageSquare, module: 'mensagens' },
  { to: '/financeiro', label: 'Financeiro', icon: Wallet, group: 'Gestão', module: 'financeiro' },
+ { to: '/estoque', label: 'Estoque', icon: Package },
  { to: '/atendente-ia', label: 'Atendente IA', icon: Bot, group: 'Inteligência Artificial', module: 'ia' },
  { to: '/integracoes', label: 'Canais e integrações', icon: Plug, group: 'Configurações' },
  { to: '/ajustes', label: 'Ajustes', icon: Settings },

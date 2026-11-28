@@ -15,6 +15,7 @@ import { Route as AjudaRouteImport } from './routes/ajuda'
 import { Route as AjustesRouteImport } from './routes/ajustes'
 import { Route as AtendenteIaRouteImport } from './routes/atendente-ia'
 import { Route as ClientesRouteImport } from './routes/clientes'
+import { Route as EstoqueRouteImport } from './routes/estoque'
 import { Route as FinanceiroRouteImport } from './routes/financeiro'
 import { Route as IntegracoesRouteImport } from './routes/integracoes'
 import { Route as LoginRouteImport } from './routes/login'
@@ -52,6 +53,11 @@ const AtendenteIaRoute = AtendenteIaRouteImport.update({
 const ClientesRoute = ClientesRouteImport.update({
   id: '/clientes',
   path: '/clientes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EstoqueRoute = EstoqueRouteImport.update({
+  id: '/estoque',
+  path: '/estoque',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FinanceiroRoute = FinanceiroRouteImport.update({
@@ -102,6 +108,7 @@ export interface FileRoutesByFullPath {
   '/ajustes': typeof AjustesRoute
   '/atendente-ia': typeof AtendenteIaRoute
   '/clientes': typeof ClientesRouteWithChildren
+  '/estoque': typeof EstoqueRoute
   '/financeiro': typeof FinanceiroRoute
   '/integracoes': typeof IntegracoesRoute
   '/login': typeof LoginRoute
@@ -117,6 +124,7 @@ export interface FileRoutesByTo {
   '/ajuda': typeof AjudaRoute
   '/ajustes': typeof AjustesRoute
   '/atendente-ia': typeof AtendenteIaRoute
+  '/estoque': typeof EstoqueRoute
   '/financeiro': typeof FinanceiroRoute
   '/integracoes': typeof IntegracoesRoute
   '/login': typeof LoginRoute
@@ -134,6 +142,7 @@ export interface FileRoutesById {
   '/ajustes': typeof AjustesRoute
   '/atendente-ia': typeof AtendenteIaRoute
   '/clientes': typeof ClientesRouteWithChildren
+  '/estoque': typeof EstoqueRoute
   '/financeiro': typeof FinanceiroRoute
   '/integracoes': typeof IntegracoesRoute
   '/login': typeof LoginRoute
@@ -152,6 +161,7 @@ export interface FileRouteTypes {
     | '/ajustes'
     | '/atendente-ia'
     | '/clientes'
+    | '/estoque'
     | '/financeiro'
     | '/integracoes'
     | '/login'
@@ -167,6 +177,7 @@ export interface FileRouteTypes {
     | '/ajuda'
     | '/ajustes'
     | '/atendente-ia'
+    | '/estoque'
     | '/financeiro'
     | '/integracoes'
     | '/login'
@@ -183,6 +194,7 @@ export interface FileRouteTypes {
     | '/ajustes'
     | '/atendente-ia'
     | '/clientes'
+    | '/estoque'
     | '/financeiro'
     | '/integracoes'
     | '/login'
@@ -200,6 +212,7 @@ export interface RootRouteChildren {
   AjustesRoute: typeof AjustesRoute
   AtendenteIaRoute: typeof AtendenteIaRoute
   ClientesRoute: typeof ClientesRouteWithChildren
+  EstoqueRoute: typeof EstoqueRoute
   FinanceiroRoute: typeof FinanceiroRoute
   IntegracoesRoute: typeof IntegracoesRoute
   LoginRoute: typeof LoginRoute
@@ -250,6 +263,13 @@ declare module '@tanstack/react-router' {
       path: '/clientes'
       fullPath: '/clientes'
       preLoaderRoute: typeof ClientesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/estoque': {
+      id: '/estoque'
+      path: '/estoque'
+      fullPath: '/estoque'
+      preLoaderRoute: typeof EstoqueRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/financeiro': {
@@ -332,6 +352,7 @@ const rootRouteChildren: RootRouteChildren = {
   AjustesRoute: AjustesRoute,
   AtendenteIaRoute: AtendenteIaRoute,
   ClientesRoute: ClientesRouteWithChildren,
+  EstoqueRoute: EstoqueRoute,
   FinanceiroRoute: FinanceiroRoute,
   IntegracoesRoute: IntegracoesRoute,
   LoginRoute: LoginRoute,

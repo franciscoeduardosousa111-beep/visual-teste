@@ -37,3 +37,5 @@ use the editor.
 - Reuse one EditableList for all settings list tabs; this keeps creation, editing, duplication and confirmation behavior consistent.
 - Use native details/summary for help accordions; this retains keyboard behavior without another dependency.
 - Keep TanStack file routes and unique leaf head metadata; this preserves typed navigation and per-page titles.
+- Keep dental drawing and selection in dedicated browser-safe region components sharing the existing FDI identifiers; this updates services and quotes together without changing stored region formats.
+- Keep stock movements in feature-local mock state and validate balance changes in a pure helper; this prevents negative demo inventory without adding real persistence.

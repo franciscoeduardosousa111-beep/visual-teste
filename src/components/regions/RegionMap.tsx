@@ -3,7 +3,7 @@ import { X } from 'lucide-react';
 import type { RegionVariant } from '@/config/verticals';
 import { Button } from '@/components/ui/custom/Button';
 import { Tabs } from '@/components/ui/custom/Tabs';
-import { dentalRows } from '@/lib/nexo-rules';
+import { DentalMap } from './DentalMap';
 
 type Zone = { id: string; label: string; x: number; y: number; w: number; h: number; forma: 'rect' | 'ellipse' };
 const zone = (label: string, x: number, y: number, w: number, h: number, forma: Zone['forma'] = 'rect'): Zone => ({ id: label, label, x, y, w, h, forma });
@@ -14,19 +14,14 @@ const zones: Record<string, Zone[]> = {
   vehicle: [zone('Frente',120,25,110,40),zone('Capô',120,75,110,60),zone('Teto',120,146,110,120),zone('Traseira',120,280,110,55),zone('Lateral esquerda',74,104,35,165),zone('Lateral direita',241,104,35,165),zone('Rodas dianteiras',48,75,35,70),zone('Rodas traseiras',267,273,35,70)],
 };
 export function RegionMap({ variant, selected, onToggle, statusById = {}, compact = false }: { variant: RegionVariant; selected: string[]; onToggle: (region: string) => void; statusById?: Record<string, 'aberto' | 'finalizado'>; compact?: boolean }) {
-  const [mode, setMode] = useState('Permanentes'); const [view, setView] = useState('Frente'); const [tooth, setTooth] = useState<number | null>(null);
+  const [view, setView] = useState('Frente');
   if (variant === 'none') return null;
   const status = (id: string) => statusById[id] ?? Object.entries(statusById).find(([key]) => key.startsWith(`${id} (`))?.[1];
   const stateClass = (id: string) => selected.some(value => value === id || value.startsWith(`${id} (`)) ? 'selected' : status(id) === 'aberto' ? 'region-warning' : status(id) === 'finalizado' ? 'region-success' : '';
-  const rows = dentalRows(mode === 'Decíduos');
   return <section className={`region-map ${compact ? 'compact' : ''}`} aria-label="Mapa de regiões">
-    {selected.length > 0 && <div className="region-chips">{selected.map(region => <span className="region-chip" key={region}>{region}<Button variant="ghost" aria-label={`Remover ${region}`} onClick={() => onToggle(region)}><X size={12} /></Button></span>)}</div>}
+    {selected.length > 0 && <div className="region-chips">{selected.map(region => <span className="region-chip" key={region}>{region}<Button type="button" variant="ghost" aria-label={`Remover ${region}`} onClick={() => onToggle(region)}><X size={12} /></Button></span>)}</div>}
     {variant === 'dental' ? <>
-      <Tabs items={['Permanentes','Decíduos']} value={mode} onChange={value => { setMode(value); setTooth(null); }} />
-      <div className="dental-scroll"><div className={`dental-grid ${mode === 'Decíduos' ? 'deciduous' : ''}`}>
-        {rows.map((row,index) => <div className="dental-row" key={index}>{row.map((id,i) => <Button key={id} variant="ghost" className={`tooth ${i === row.length / 2 ? 'quadrant-start' : ''} ${stateClass(String(id))}`} aria-label={`Dente ${id}`} aria-expanded={tooth === id} onClick={() => setTooth(tooth === id ? null : id)}><span className="tooth-symbol" /><strong>{id}</strong>{status(String(id)) && <small>{status(String(id)) === 'aberto' ? 'Aberto' : 'Finalizado'}</small>}</Button>)}</div>)}
-      </div></div>
-      {tooth !== null && <div className="tooth-popover" role="group" aria-label={`Regiões do dente ${tooth}`}><strong>Dente {tooth}</strong><div className="region-chips">{['M','O/I','D','V','L/P','Dente inteiro'].map(surface => { const region = surface === 'Dente inteiro' ? String(tooth) : `${tooth} (${surface})`; return <Button key={surface} variant={selected.includes(region) ? 'primary' : 'default'} aria-pressed={selected.includes(region)} onClick={() => onToggle(region)}>{surface}</Button>; })}<Button variant="ghost" aria-label="Fechar regiões do dente" onClick={() => setTooth(null)}><X size={15} /></Button></div></div>}
+      <DentalMap selected={selected} onToggle={onToggle} statusById={statusById} />
     </> : <>
       {variant === 'body' && <Tabs items={['Frente','Costas']} value={view} onChange={setView} />}
       <svg className={`zone-map zone-${variant}`} viewBox={variant === 'animal' ? '0 0 350 335' : '0 0 350 490'} aria-label={`Regiões: ${variant === 'body' ? 'corpo' : variant === 'animal' ? 'animal' : 'veículo'}`}>
